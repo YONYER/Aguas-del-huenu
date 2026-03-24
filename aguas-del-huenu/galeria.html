@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería | Aguas del Hueñu</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="https://wa.me/56992301758" class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
+        <svg width="40" height="40" viewBox="0 0 32 32" fill="white"><path d="M16 0C7.164 0 0 7.164 0 16c0 2.832.744 5.488 2.048 7.792L0 32l8.416-2.208A15.91 15.91 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.344c-2.496 0-4.864-.688-6.88-1.888l-.496-.288-5.12 1.344 1.376-5.024-.32-.512A13.248 13.248 0 012.656 16c0-7.36 5.984-13.344 13.344-13.344S29.344 8.64 29.344 16 23.36 29.344 16 29.344zm7.296-9.952c-.4-.2-2.368-1.168-2.736-1.296-.368-.144-.64-.2-.912.2-.272.4-1.056 1.296-1.296 1.568-.24.272-.48.304-.88.096-.4-.192-1.696-.624-3.232-1.984-1.2-1.056-2-2.368-2.24-2.768-.24-.4-.024-.616.176-.816.176-.176.4-.464.6-.688.2-.24.272-.4.4-.672.144-.272.072-.496-.032-.688-.096-.192-.912-2.192-1.248-3.008-.336-.784-.672-.672-.912-.688h-.784c-.272 0-.72.096-1.088.496-.368.4-1.408 1.376-1.408 3.36s1.44 3.904 1.648 4.176c.192.272 2.832 4.32 6.864 6.048.96.416 1.712.656 2.288.848.96.304 1.84.256 2.528.16.768-.112 2.368-.976 2.704-1.92.336-.944.336-1.76.24-1.92-.096-.176-.368-.272-.768-.464z"/></svg>
+    </a>
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+    </button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><img src="img/logo.png" alt="Aguas del Hueñu" style="height: 45px; vertical-align: middle;"></a>
+            <div class="menu-toggle">☰</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="proyecto.html">El Proyecto</a></li>
+                    <li><a href="entorno.html">Estilo de Vida</a></li>
+                    <li><a href="masterplan.html">Masterplan</a></li>
+                    <li><a href="galeria.html" class="active">Galería</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="ubicacion.html">Ubicación</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section container">
+        <div class="text-center">
+            <h2>Galería de Imágenes</h2>
+            <p style="max-width: 700px; margin: 20px auto;">
+                Explora la belleza natural de Aguas del Hueñu y sus alrededores. Cada imagen cuenta una historia.
+            </p>
+        </div>
+
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="paisajes">Paisajes</button>
+            <button class="filter-btn" data-filter="actividades">Actividades</button>
+            <button class="filter-btn" data-filter="terreno">Terreno</button>
+            <button class="filter-btn" data-filter="comunidad">Comunidad</button>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Paisajes -->
+            <div class="gallery-item" data-category="paisajes" onclick="openLightbox(0)">
+                <img src="img/hero-placeholder.jpg" alt="Volcán Osorno panorámico">
+                <div class="gallery-overlay"><h4>Volcán Osorno</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="paisajes" onclick="openLightbox(1)">
+                <img src="img/osorno-panorama.jpg" alt="Osorno al atardecer">
+                <div class="gallery-overlay"><h4>Atardecer Volcánico</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="paisajes" onclick="openLightbox(2)">
+                <img src="img/lago-escondido.jpg" alt="Lago Escondido">
+                <div class="gallery-overlay"><h4>Lago Escondido</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="paisajes" onclick="openLightbox(3)">
+                <img src="img/lago-greda.jpg" alt="Lago Greda">
+                <div class="gallery-overlay"><h4>Lago Greda</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="paisajes" onclick="openLightbox(4)">
+                <img src="img/otono-lagos.jpg" alt="Otoño en la zona de los lagos">
+                <div class="gallery-overlay"><h4>Otoño Patagónico</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="paisajes" onclick="openLightbox(5)">
+                <img src="img/proyecto-volcan.jpg" alt="Volcán Michimahuida">
+                <div class="gallery-overlay"><h4>Volcán Michimahuida</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="paisajes" onclick="openLightbox(6)">
+                <img src="img/volcan-yates.jpg" alt="Volcán Yates">
+                <div class="gallery-overlay"><h4>Volcán Yates</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="paisajes" onclick="openLightbox(7)">
+                <img src="img/inicio-resumen.jpg" alt="Selva Valdiviana">
+                <div class="gallery-overlay"><h4>Selva Valdiviana</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="paisajes" onclick="openLightbox(8)">
+                <img src="img/cisnes-rio.jpg" alt="Cisnes en río">
+                <div class="gallery-overlay"><h4>Vida Silvestre</h4><span>Ver imagen</span></div>
+            </div>
+
+            <!-- Actividades -->
+            <div class="gallery-item" data-category="actividades" onclick="openLightbox(9)">
+                <img src="img/pesca.jpg" alt="Pesca con mosca">
+                <div class="gallery-overlay"><h4>Pesca con Mosca</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="actividades" onclick="openLightbox(10)">
+                <img src="img/pesca-rio.jpg" alt="Pesca en río">
+                <div class="gallery-overlay"><h4>Pesca en Río</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="actividades" onclick="openLightbox(11)">
+                <img src="img/pesca-fly.jpg" alt="Fly fishing">
+                <div class="gallery-overlay"><h4>Fly Fishing</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="actividades" onclick="openLightbox(12)">
+                <img src="img/deportes.jpg" alt="Mountain Bike">
+                <div class="gallery-overlay"><h4>Mountain Bike</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="actividades" onclick="openLightbox(13)">
+                <img src="img/mtb-bosque.jpg" alt="MTB en bosque">
+                <div class="gallery-overlay"><h4>MTB Bosque Nativo</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="actividades" onclick="openLightbox(14)">
+                <img src="img/mtb-trail.jpg" alt="Trail de MTB">
+                <div class="gallery-overlay"><h4>Trail Riding</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="actividades" onclick="openLightbox(15)">
+                <img src="img/mtb-puente.jpg" alt="MTB cruzando puente">
+                <div class="gallery-overlay"><h4>Puentes y Senderos</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="actividades" onclick="openLightbox(16)">
+                <img src="img/cabalgata.jpg" alt="Cabalgata">
+                <div class="gallery-overlay"><h4>Cabalgata</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="actividades" onclick="openLightbox(17)">
+                <img src="img/blest-navegacion.jpg" alt="Navegación">
+                <div class="gallery-overlay"><h4>Navegación</h4><span>Ver imagen</span></div>
+            </div>
+
+            <!-- Terreno -->
+            <div class="gallery-item" data-category="terreno" onclick="openLightbox(18)">
+                <img src="img/terreno-aereo.jpg" alt="Vista aérea del terreno">
+                <div class="gallery-overlay"><h4>Vista Aérea</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="terreno" onclick="openLightbox(19)">
+                <img src="img/terreno-01.jpg" alt="Terreno del proyecto">
+                <div class="gallery-overlay"><h4>El Terreno</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="terreno" onclick="openLightbox(20)">
+                <img src="img/terreno-02.jpg" alt="Áreas verdes del proyecto">
+                <div class="gallery-overlay"><h4>Áreas Verdes</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="terreno" onclick="openLightbox(21)">
+                <img src="img/entorno-01.jpg" alt="Entorno del proyecto">
+                <div class="gallery-overlay"><h4>Entorno Natural</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="terreno" onclick="openLightbox(22)">
+                <img src="img/entorno-02.jpg" alt="Entorno del proyecto">
+                <div class="gallery-overlay"><h4>Bosque y Río</h4><span>Ver imagen</span></div>
+            </div>
+
+            <!-- Comunidad -->
+            <div class="gallery-item" data-category="comunidad" onclick="openLightbox(23)">
+                <img src="img/familia-campo.jpg" alt="Familia en el campo">
+                <div class="gallery-overlay"><h4>Vida en Familia</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="comunidad" onclick="openLightbox(24)">
+                <img src="img/encuentro.jpg" alt="Encuentro comunitario">
+                <div class="gallery-overlay"><h4>Comunidad</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="comunidad" onclick="openLightbox(25)">
+                <img src="img/gastronomia.jpg" alt="Gastronomía local">
+                <div class="gallery-overlay"><h4>Asado Chileno</h4><span>Ver imagen</span></div>
+            </div>
+            <div class="gallery-item" data-category="comunidad" onclick="openLightbox(26)">
+                <img src="img/lodge-cantarias.jpg" alt="Lodge local">
+                <div class="gallery-overlay"><h4>Alojamiento Local</h4><span>Ver imagen</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+        <button class="lightbox-prev" onclick="changeLightboxImage(-1)">&#10094;</button>
+        <button class="lightbox-next" onclick="changeLightboxImage(1)">&#10095;</button>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>Aguas del Hueñu</h4>
+                <p>Un proyecto de vida en el sur de Chile</p>
+                <p style="margin-top: 10px;">📍 Ensenada, Los Lagos, Chile</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="proyecto.html">El Proyecto</a></li>
+                    <li><a href="masterplan.html">Masterplan</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>📧 <a href="mailto:rodandgun@gmail.com">rodandgun@gmail.com</a></p>
+                <p>📱 <a href="https://wa.me/56992301758">+56 9 9230 1758</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Aguas del Hueñu. Todos los derechos reservados. | Fotografías por Francisco Bedeschi</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Filtros de galería
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                galleryItems.forEach(item => {
+                    if(filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 10);
+                    } else {
+                        item.style.opacity = '0'; item.style.transform = 'scale(0.8)';
+                        setTimeout(() => { item.style.display = 'none'; }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

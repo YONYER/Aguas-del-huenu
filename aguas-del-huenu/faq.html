@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preguntas Frecuentes | Aguas del Hueñu</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--light-bg);
+        }
+
+        .faq-question h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            flex: 1;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            transition: transform 0.3s ease;
+            font-weight: bold;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 30px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 30px 25px 30px;
+        }
+
+        .faq-answer p {
+            margin: 10px 0;
+            line-height: 1.8;
+        }
+
+        .faq-answer ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .faq-answer ul li {
+            margin-bottom: 8px;
+        }
+
+        .faq-categories {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            border: 2px solid var(--accent-color);
+            background: white;
+            color: var(--accent-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--accent-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://wa.me/56992301758?text=Hola,%20estoy%20interesado%20en%20Aguas%20del%20Hueñu" 
+       class="whatsapp-float" 
+       target="_blank"
+       aria-label="Contactar por WhatsApp">
+        <svg width="40" height="40" viewBox="0 0 32 32" fill="white">
+            <path d="M16 0C7.164 0 0 7.164 0 16c0 2.832.744 5.488 2.048 7.792L0 32l8.416-2.208A15.91 15.91 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.344c-2.496 0-4.864-.688-6.88-1.888l-.496-.288-5.12 1.344 1.376-5.024-.32-.512A13.248 13.248 0 012.656 16c0-7.36 5.984-13.344 13.344-13.344S29.344 8.64 29.344 16 23.36 29.344 16 29.344zm7.296-9.952c-.4-.2-2.368-1.168-2.736-1.296-.368-.144-.64-.2-.912.2-.272.4-1.056 1.296-1.296 1.568-.24.272-.48.304-.88.096-.4-.192-1.696-.624-3.232-1.984-1.2-1.056-2-2.368-2.24-2.768-.24-.4-.024-.616.176-.816.176-.176.4-.464.6-.688.2-.24.272-.4.4-.672.144-.272.072-.496-.032-.688-.096-.192-.912-2.192-1.248-3.008-.336-.784-.672-.672-.912-.688h-.784c-.272 0-.72.096-1.088.496-.368.4-1.408 1.376-1.408 3.36s1.44 3.904 1.648 4.176c.192.272 2.832 4.32 6.864 6.048.96.416 1.712.656 2.288.848.96.304 1.84.256 2.528.16.768-.112 2.368-.976 2.704-1.92.336-.944.336-1.76.24-1.92-.096-.176-.368-.272-.768-.464z"/>
+        </svg>
+    </a>
+
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+            <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+        </svg>
+    </button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><img src="img/logo.png" alt="Aguas del Hueñu" style="height: 45px; vertical-align: middle;"></a>
+            <div class="menu-toggle">☰</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="proyecto.html">El Proyecto</a></li>
+                    <li><a href="entorno.html">Estilo de Vida</a></li>
+                    <li><a href="masterplan.html">Masterplan</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="faq.html" class="active">FAQ</a></li>
+                    <li><a href="ubicacion.html">Ubicación</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section container">
+        <div class="text-center">
+            <h2>Preguntas Frecuentes</h2>
+            <p style="max-width: 700px; margin: 20px auto;">
+                Encuentra respuestas a las dudas más comunes sobre Aguas del Hueñu.
+            </p>
+        </div>
+
+        <div class="faq-categories">
+            <button class="category-btn active" data-category="all">Todas</button>
+            <button class="category-btn" data-category="proyecto">El Proyecto</button>
+            <button class="category-btn" data-category="compra">Compra</button>
+            <button class="category-btn" data-category="servicios">Servicios</button>
+            <button class="category-btn" data-category="construccion">Construcción</button>
+        </div>
+
+        <div class="faq-container">
+            <!-- Proyecto -->
+            <div class="faq-item" data-category="proyecto">
+                <div class="faq-question">
+                    <h3>¿Qué es Aguas del Hueñu?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Aguas del Hueñu es un proyecto inmobiliario sustentable ubicado en Ensenada, Región de Los Lagos. Consiste en un masterplan de 30 lotes de más de 1.000 m² cada uno, emplazados en 120 hectáreas de terreno con suave pendiente, rodeado de naturaleza prístina.</p>
+                    <p>Es más que un desarrollo inmobiliario: es un proyecto de vida pensado para familias y personas que buscan conectar con la naturaleza, vivir de manera sustentable y formar parte de una comunidad consciente.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="proyecto">
+                <div class="faq-question">
+                    <h3>¿Cuál es la visión del proyecto?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>La visión es crear un espacio donde las familias puedan disfrutar de la naturaleza del sur de Chile de manera responsable. El proyecto incluye:</p>
+                    <ul>
+                        <li>Energía limpia de hidroeléctrica propia</li>
+                        <li>Agua de vertientes naturales con derechos inscritos</li>
+                        <li>Creación de esteros y lagunas</li>
+                        <li>Rehabilitación de hábitats para truchas</li>
+                        <li>Reforestación con especies nativas</li>
+                        <li>Desarrollo participativo con la comunidad</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Compra -->
+            <div class="faq-item" data-category="compra">
+                <div class="faq-question">
+                    <h3>¿Cuál es el proceso de compra?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>El proceso es el siguiente:</p>
+                    <ul>
+                        <li><strong>1. Contacto inicial:</strong> Comunícate con nosotros vía WhatsApp, email o formulario</li>
+                        <li><strong>2. Visita al terreno:</strong> Agendamos una visita para conocer el proyecto in situ</li>
+                        <li><strong>3. Selección de lote:</strong> Eliges el lote que mejor se adapte a tus necesidades</li>
+                        <li><strong>4. Reserva:</strong> Se realiza una reserva con documentación inicial</li>
+                        <li><strong>5. Due diligence:</strong> Revisión legal y técnica del lote</li>
+                        <li><strong>6. Escrituración:</strong> Firma de escrituras ante notario</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="compra">
+                <div class="faq-question">
+                    <h3>¿Hay opciones de financiamiento?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sí, ofrecemos diferentes opciones de pago. Contáctanos directamente para conocer los planes disponibles adaptados a tu situación particular. Buscamos facilitar el acceso a personas realmente comprometidas con el proyecto.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="compra">
+                <div class="faq-question">
+                    <h3>¿Cuántos lotes hay disponibles?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>El masterplan contempla 30 lotes en total. Actualmente estamos en la etapa inicial, buscando 5 visionarios que quieran ser parte fundacional del proyecto. La disponibilidad específica de cada lote se actualiza constantemente, por lo que te recomendamos consultar directamente.</p>
+                </div>
+            </div>
+
+            <!-- Servicios -->
+            <div class="faq-item" data-category="servicios">
+                <div class="faq-question">
+                    <h3>¿Qué servicios básicos están disponibles?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>El proyecto cuenta con:</p>
+                    <ul>
+                        <li><strong>Energía eléctrica:</strong> Hidroeléctrica propia con energía limpia</li>
+                        <li><strong>Agua potable:</strong> Vertientes naturales con derechos de agua inscritos</li>
+                        <li><strong>Caminos:</strong> Accesos internos en desarrollo</li>
+                        <li><strong>Internet:</strong> Posibilidad de conectividad satelital</li>
+                    </ul>
+                    <p>Los servicios de alcantarillado se planifican con sistemas individuales sustentables (fosas sépticas o plantas de tratamiento).</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="servicios">
+                <div class="faq-question">
+                    <h3>¿Qué tan lejos está de servicios y comercio?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Distancias aproximadas:</p>
+                    <ul>
+                        <li><strong>Ensenada:</strong> 6 km (supermercado, almacenes, restaurantes)</li>
+                        <li><strong>Puerto Varas:</strong> 45 km (ciudad completa con todos los servicios)</li>
+                        <li><strong>Puerto Montt:</strong> 58 km (capital regional)</li>
+                        <li><strong>Aeropuerto El Tepual:</strong> 69 km</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Construcción -->
+            <div class="faq-item" data-category="construccion">
+                <div class="faq-question">
+                    <h3>¿Hay restricciones de construcción?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sí, existen lineamientos para mantener la armonía con el entorno:</p>
+                    <ul>
+                        <li>Respeto por la topografía natural</li>
+                        <li>Uso de materiales nobles y sustentables (madera, piedra)</li>
+                        <li>Alturas máximas de construcción</li>
+                        <li>Porcentaje de ocupación del suelo</li>
+                        <li>Áreas de protección y zonas verdes</li>
+                    </ul>
+                    <p>Estas regulaciones aseguran que todas las construcciones mantengan la estética y filosofía del proyecto.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="construccion">
+                <div class="faq-question">
+                    <h3>¿Puedo elegir mi propio arquitecto?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sí, puedes trabajar con el arquitecto de tu preferencia. Sin embargo, el diseño deberá cumplir con los lineamientos arquitectónicos del proyecto para mantener la coherencia visual y ambiental del conjunto. Podemos recomendar profesionales con experiencia en arquitectura sustentable y construcción en zonas rurales.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="construccion">
+                <div class="faq-question">
+                    <h3>¿Cuándo puedo empezar a construir?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Una vez completada la escrituración y según el avance del proyecto en cuanto a accesos y servicios básicos. Los primeros 5 visionarios tendrán la oportunidad de participar activamente en el desarrollo de la infraestructura común.</p>
+                </div>
+            </div>
+
+            <!-- General -->
+            <div class="faq-item" data-category="proyecto">
+                <div class="faq-question">
+                    <h3>¿Qué significa "buscar 5 visionarios"?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Buscamos personas que no solo quieran comprar un terreno, sino que deseen ser parte activa de la construcción de esta comunidad. Los 5 primeros participantes tendrán:</p>
+                    <ul>
+                        <li>Voz en las decisiones importantes del desarrollo</li>
+                        <li>Posibilidad de elegir los mejores lotes</li>
+                        <li>Participación en el diseño de áreas comunes</li>
+                        <li>Oportunidad de formar parte de la comunidad desde sus inicios</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="proyecto">
+                <div class="faq-question">
+                    <h3>¿Puedo visitar el terreno?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>¡Por supuesto! De hecho, lo recomendamos encarecidamente. Creemos que hay que ver y sentir el lugar para entender la verdadera magia de Aguas del Hueñu. Contáctanos para agendar una visita guiada.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center" style="margin-top: 60px;">
+            <h3>¿Tienes más preguntas?</h3>
+            <p>No dudes en contactarnos directamente</p>
+            <br>
+            <a href="contacto.html" class="btn">Contactar Ahora</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>Aguas del Hueñu</h4>
+                <p>Un proyecto de vida en el sur de Chile</p>
+                <p style="margin-top: 10px;">📍 Puente Hueñu Hueñu, Ensenada, Los Lagos</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="proyecto.html">El Proyecto</a></li>
+                    <li><a href="masterplan.html">Masterplan</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="faq.html">Preguntas Frecuentes</a></li>
+                    <li><a href="ubicacion.html">Ubicación</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>📧 <a href="mailto:rodandgun@gmail.com">rodandgun@gmail.com</a></p>
+                <p>📱 <a href="https://wa.me/56992301758">+569 9230 1758</a></p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram" title="Síguenos en Instagram">📷</a>
+                    <a href="#" aria-label="Facebook" title="Síguenos en Facebook">👍</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Aguas del Hueñu. Todos los derechos reservados. | Fotografías por Francisco Bedeschi</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Acordeón FAQ
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Cerrar todos
+                faqItems.forEach(i => i.classList.remove('active'));
+                
+                // Abrir el clickeado si no estaba activo
+                if(!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Filtros por categoría
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Actualizar botón activo
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                
+                // Filtrar items
+                faqItems.forEach(item => {
+                    if(category === 'all' || item.dataset.category === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                    // Cerrar todos al cambiar filtro
+                    item.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
