@@ -1,11 +1,30 @@
 /* script.js — Aguas del Hueñu */
 
+// ── BROCHURE DOWNLOAD ──
+function downloadBrochure(e) {
+    e.preventDefault();
+    const a = document.createElement('a');
+    a.href = 'Presentacio_n_Aguas_del_Huen_u.pdf';
+    a.download = 'Brochure_Aguas_del_Huenu.pdf';
+    a.click();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // ── MOBILE MENU WITH OVERLAY ──
     const toggle   = document.getElementById('menuToggle');
     const nav      = document.getElementById('mainNav');
     const overlay  = document.getElementById('navOverlay');
+
+    // Inject close button inside nav panel
+    if (nav) {
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'nav-close';
+        closeBtn.setAttribute('aria-label', 'Cerrar menú');
+        closeBtn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+        closeBtn.addEventListener('click', closeMenu);
+        nav.prepend(closeBtn);
+    }
 
     function openMenu() {
         nav?.classList.add('show');
