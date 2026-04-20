@@ -1,116 +1,185 @@
-/* script.js - Funcionalidades Completas */
+/* script.js — Aguas del Hueñu */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // ==================== MENÚ MÓVIL ====================
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('nav ul');
 
-    if(toggle){
-        toggle.addEventListener('click', () => {
-            nav.classList.toggle('show');
-        });
-        const navLinks = document.querySelectorAll('nav a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if(window.innerWidth <= 768) {
-                    nav.classList.remove('show');
-                }
-            });
-        });
+    // ── MOBILE MENU WITH OVERLAY ──
+    const toggle   = document.getElementById('menuToggle');
+    const nav      = document.getElementById('mainNav');
+    const overlay  = document.getElementById('navOverlay');
+
+    function openMenu() {
+        nav?.classList.add('show');
+        overlay?.classList.add('show');
+        document.body.style.overflow = 'hidden';
+        toggle?.setAttribute('aria-expanded', 'true');
     }
 
-    // ==================== HEADER SCROLL ====================
-    const header = document.querySelector('header');
-    window.addEventListener('scroll', () => {
-        if(window.pageYOffset > 100) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
+    function closeMenu() {
+        nav?.classList.remove('show');
+        overlay?.classList.remove('show');
+        document.body.style.overflow = '';
+        toggle?.setAttribute('aria-expanded', 'false');
+    }
+
+    if (toggle) {
+        toggle.addEventListener('click', () => {
+            nav?.classList.contains('show') ? closeMenu() : openMenu();
+        });
+    }
+    overlay?.addEventListener('click', closeMenu);
+
+    // Close on nav link click
+    nav?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
     });
 
-    // ==================== BACK TO TOP BUTTON ====================
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+    });
+
+    // ── HEADER SCROLL ──
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+        header?.classList.toggle('scrolled', window.pageYOffset > 80);
+    }, { passive: true });
+
+    // ── BACK TO TOP ──
     const backToTopBtn = document.getElementById('backToTop');
-    if(backToTopBtn) {
+    if (backToTopBtn) {
         window.addEventListener('scroll', () => {
-            if(window.pageYOffset > 300) {
-                backToTopBtn.classList.add('show');
-            } else {
-                backToTopBtn.classList.remove('show');
-            }
-        });
+            backToTopBtn.classList.toggle('show', window.pageYOffset > 300);
+        }, { passive: true });
         backToTopBtn.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
-    // ==================== VALIDACIÓN FORMULARIO ====================
-    const form = document.querySelector('form');
-    if(form && !form.classList.contains('newsletter-form')) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const nombre = form.querySelector('#nombre')?.value;
-            const email = form.querySelector('#email')?.value;
-            const mensaje = form.querySelector('#mensaje')?.value;
-            if(!nombre || !email || !mensaje) {
-                alert('Por favor completa todos los campos obligatorios');
-                return;
-            }
-            alert(`Gracias por tu interés, ${nombre}. Nos pondremos en contacto pronto al correo: ${email}`);
-            form.reset();
-        });
-    }
-
-    // ==================== ANIMACIONES AL SCROLL ====================
-    const observer = new IntersectionObserver((entries) => {
+    // ── SCROLL ANIMATIONS (fade-up) ──
+    const fadeObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if(entry.isIntersecting) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                fadeObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+    // Legacy animation support (activity-card, timeline-item, stat-card)
+    const legacyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
                 entry.target.style.opacity = '1';
                 entry.target.style.transform = 'translateY(0)';
             }
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    document.querySelectorAll('.activity-card, .timeline-item, .stat-card').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
+    document.querySelectorAll('.activity-card, .timeline-item').forEach(el => {
+        if (!el.classList.contains('fade-up')) {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            legacyObserver.observe(el);
+        }
     });
 
-    // ==================== CONTADOR ANIMADO (STATS) ====================
-    const statNumbers = document.querySelectorAll('.stat-number');
-    const animateCounter = (element) => {
-        const target = parseInt(element.textContent.replace(/\D/g, ''));
-        const duration = 2000;
-        const increment = target / (duration / 16);
-        let current = 0;
-        const updateCounter = () => {
-            current += increment;
-            if(current < target) {
-                element.textContent = Math.floor(current).toLocaleString();
-                requestAnimationFrame(updateCounter);
-            } else {
-                element.textContent = target.toLocaleString() + (element.textContent.includes('+') ? '+' : '');
-            }
-        };
-        updateCounter();
-    };
+    // ── STATS COUNTER ──
+    const statNumbers  = document.querySelectorAll('.stat-number');
     const statsObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if(entry.isIntersecting && !entry.target.classList.contains('counted')) {
+            if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
                 entry.target.classList.add('counted');
                 animateCounter(entry.target);
             }
         });
     }, { threshold: 0.5 });
+
+    function animateCounter(el) {
+        const raw     = el.textContent.replace(/\D/g, '');
+        const target  = parseInt(raw, 10);
+        if (isNaN(target)) return;
+        const hasDot  = el.textContent.includes('.');
+        const hasPlus = el.textContent.includes('+');
+        const duration = 1800;
+        const step    = target / (duration / 16);
+        let current   = 0;
+
+        const tick = () => {
+            current += step;
+            if (current < target) {
+                el.textContent = hasDot
+                    ? Math.floor(current).toLocaleString('es-CL')
+                    : Math.floor(current).toString();
+                requestAnimationFrame(tick);
+            } else {
+                el.textContent = hasDot
+                    ? target.toLocaleString('es-CL')
+                    : target.toString();
+                if (hasPlus) el.textContent += '+';
+            }
+        };
+        tick();
+    }
+
     statNumbers.forEach(stat => statsObserver.observe(stat));
+
+    // ── FORM VALIDATION ──
+    const form = document.querySelector('form:not(.newsletter-form)');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre  = form.querySelector('#nombre')?.value?.trim();
+            const email   = form.querySelector('#email')?.value?.trim();
+            const mensaje = form.querySelector('#mensaje')?.value?.trim();
+            if (!nombre || !email || !mensaje) {
+                alert('Por favor completa todos los campos obligatorios.');
+                return;
+            }
+            alert(`Gracias, ${nombre}. Nos pondremos en contacto a: ${email}`);
+            form.reset();
+        });
+    }
+
+    // ── SMOOTH SCROLL for anchor links ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href !== '#') {
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+
+    // ── LAZY LOADING ──
+    if ('IntersectionObserver' in window) {
+        const imgObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    if (img.dataset.src) {
+                        img.src = img.dataset.src;
+                        img.removeAttribute('data-src');
+                    }
+                    obs.unobserve(img);
+                }
+            });
+        });
+        document.querySelectorAll('img[data-src]').forEach(img => imgObserver.observe(img));
+    }
 });
 
-// ==================== LIGHTBOX ====================
+// ── LIGHTBOX ──
 let currentImageIndex = 0;
-const images = [
-    'img/hero-placeholder.jpg',
+const lightboxImages = [
+    'img/hero-volcan.jpg',
+    'img/osorno-pano.jpg',
     'img/osorno-panorama.jpg',
     'img/lago-escondido.jpg',
     'img/lago-greda.jpg',
@@ -118,7 +187,6 @@ const images = [
     'img/proyecto-volcan.jpg',
     'img/volcan-yates.jpg',
     'img/inicio-resumen.jpg',
-    'img/cisnes-rio.jpg',
     'img/pesca.jpg',
     'img/pesca-rio.jpg',
     'img/pesca-fly.jpg',
@@ -141,10 +209,10 @@ const images = [
 
 function openLightbox(index) {
     currentImageIndex = index;
-    const lightbox = document.getElementById('lightbox');
+    const lightbox    = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
-    if(lightbox && lightboxImg) {
-        lightboxImg.src = images[currentImageIndex];
+    if (lightbox && lightboxImg) {
+        lightboxImg.src = lightboxImages[currentImageIndex];
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden';
     }
@@ -152,72 +220,41 @@ function openLightbox(index) {
 
 function closeLightbox() {
     const lightbox = document.getElementById('lightbox');
-    if(lightbox) {
+    if (lightbox) {
         lightbox.classList.remove('active');
-        document.body.style.overflow = 'auto';
+        document.body.style.overflow = '';
     }
 }
 
 function changeLightboxImage(direction) {
-    currentImageIndex += direction;
-    if(currentImageIndex < 0) currentImageIndex = images.length - 1;
-    else if(currentImageIndex >= images.length) currentImageIndex = 0;
+    currentImageIndex = (currentImageIndex + direction + lightboxImages.length) % lightboxImages.length;
     const lightboxImg = document.getElementById('lightbox-img');
-    if(lightboxImg) {
+    if (lightboxImg) {
         lightboxImg.style.opacity = '0';
         setTimeout(() => {
-            lightboxImg.src = images[currentImageIndex];
+            lightboxImg.src = lightboxImages[currentImageIndex];
             lightboxImg.style.opacity = '1';
-        }, 200);
+            lightboxImg.style.transition = 'opacity 0.2s ease';
+        }, 180);
     }
 }
 
 document.addEventListener('keydown', (e) => {
-    if(e.key === 'Escape') closeLightbox();
-    else if(e.key === 'ArrowLeft') changeLightboxImage(-1);
-    else if(e.key === 'ArrowRight') changeLightboxImage(1);
+    const lightbox = document.getElementById('lightbox');
+    if (!lightbox?.classList.contains('active')) return;
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  changeLightboxImage(-1);
+    if (e.key === 'ArrowRight') changeLightboxImage(1);
 });
 
-// ==================== NEWSLETTER ====================
+// ── NEWSLETTER ──
 function subscribeNewsletter(event) {
     event.preventDefault();
-    const form = event.target;
-    const email = form.querySelector('input[type="email"]').value;
-    if(!email) { alert('Por favor ingresa tu correo electrónico'); return; }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if(!emailRegex.test(email)) { alert('Por favor ingresa un correo electrónico válido'); return; }
+    const form  = event.target;
+    const email = form.querySelector('input[type="email"]')?.value?.trim();
+    if (!email) { alert('Por favor ingresa tu correo electrónico.'); return; }
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!re.test(email)) { alert('Por favor ingresa un correo válido.'); return; }
     alert(`¡Gracias por suscribirte! Te enviaremos novedades a: ${email}`);
     form.reset();
 }
-
-// ==================== SMOOTH SCROLL ====================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if(href !== '#' && document.querySelector(href)) {
-            e.preventDefault();
-            document.querySelector(href).scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    });
-});
-
-// ==================== LAZY LOADING ====================
-if('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if(entry.isIntersecting) {
-                const img = entry.target;
-                if(img.dataset.src) {
-                    img.src = img.dataset.src;
-                    img.removeAttribute('data-src');
-                }
-                observer.unobserve(img);
-            }
-        });
-    });
-    document.querySelectorAll('img[data-src]').forEach(img => imageObserver.observe(img));
-}
-
-// ==================== DEVICE DETECTION ====================
-const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-if(isMobile) document.body.classList.add('is-mobile');

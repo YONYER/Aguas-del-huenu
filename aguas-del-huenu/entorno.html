@@ -15,19 +15,22 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
     </button>
 
+    <div class="nav-overlay" id="navOverlay"></div>
+
     <header>
         <div class="container">
-            <a href="index.html" class="logo"><img src="img/logo.png" alt="Aguas del Hueñu" style="height: 45px; vertical-align: middle;"></a>
-            <div class="menu-toggle">☰</div>
+            <a href="index.html" class="logo"><img src="img/logo.png" alt="Aguas del Hueñu"></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6"  x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
             <nav>
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
+                <ul id="mainNav">
                     <li><a href="proyecto.html">El Proyecto</a></li>
-                    <li><a href="entorno.html" class="active">Estilo de Vida</a></li>
-                    <li><a href="masterplan.html">Masterplan</a></li>
                     <li><a href="galeria.html">Galería</a></li>
-                    <li><a href="faq.html">FAQ</a></li>
-                    <li><a href="ubicacion.html">Ubicación</a></li>
                     <li><a href="contacto.html">Contacto</a></li>
                 </ul>
             </nav>
@@ -149,27 +152,34 @@
         <div class="container footer-content">
             <div class="footer-section">
                 <h4>Aguas del Hueñu</h4>
-                <p>Un proyecto de vida en el sur de Chile</p>
-                <p style="margin-top: 10px;">📍 Puente Hueñu Hueñu, Ensenada, Los Lagos</p>
+                <p>Un proyecto de vida en el sur de Chile para deportistas y amantes de la naturaleza.</p>
+                <div class="footer-location">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Puente Hueñu Hueñu, Ensenada, Los Lagos</span>
+                </div>
             </div>
             <div class="footer-section">
-                <h4>Enlaces Rápidos</h4>
+                <h4>Páginas</h4>
                 <ul>
-                    <li><a href="index.html">Inicio</a></li>
                     <li><a href="proyecto.html">El Proyecto</a></li>
-                    <li><a href="masterplan.html">Masterplan</a></li>
+                    <li><a href="proyecto.html#masterplan">Masterplan</a></li>
                     <li><a href="galeria.html">Galería</a></li>
-                    <li><a href="faq.html">Preguntas Frecuentes</a></li>
-                    <li><a href="ubicacion.html">Ubicación</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h4>Contacto</h4>
-                <p>📧 <a href="mailto:rodandgun@gmail.com">rodandgun@gmail.com</a></p>
-                <p>📱 <a href="https://wa.me/56992301758">+56 9 9230 1758</a></p>
+                <div class="footer-contact-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <a href="mailto:rodandgun@gmail.com">rodandgun@gmail.com</a>
+                </div>
+                <div class="footer-contact-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.6 11.27 19.79 19.79 0 01.5 2.72 2 2 0 012.5.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8a16 16 0 006.09 6.09l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    <a href="https://wa.me/56992301758">+56 9 9230 1758</a>
+                </div>
                 <div class="social-links">
-                    <a href="#" aria-label="Instagram">📷</a>
-                    <a href="#" aria-label="Facebook">👍</a>
+                    <a href="#" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" aria-label="Facebook" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
                 </div>
             </div>
         </div>
