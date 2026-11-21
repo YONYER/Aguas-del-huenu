@@ -1,49 +1,47 @@
-# Aguas del Hueñu - Sitio Web
+# Aguas del Hueñu — Sitio web de venta del loteo
 
-## Estructura de Carpetas
+Sitio estático (HTML + CSS + JS, sin build). Abre `index.html` en el navegador.
+El mapa 3D, las fuentes y las imágenes satelitales necesitan internet.
+
+## Estructura
 
 ```
 aguas-del-huenu/
-├── index.html          ← Página de inicio (abrir esta primero)
-├── proyecto.html       ← El Proyecto / Nuestra Visión
-├── entorno.html        ← Estilo de Vida / Actividades
-├── masterplan.html     ← Masterplan de Lotes
-├── galeria.html        ← Galería de Imágenes (27 fotos)
-├── faq.html            ← Preguntas Frecuentes
-├── ubicacion.html      ← Ubicación y Conectividad
-├── contacto.html       ← Formulario de Contacto
-├── style.css           ← Estilos del sitio
-├── script.js           ← Funcionalidades JavaScript
-├── img/                ← Todas las imágenes del sitio
-│   ├── logo.png
-│   ├── hero-placeholder.jpg
-│   ├── pesca.jpg, pesca-rio.jpg, pesca-fly.jpg
-│   ├── deportes.jpg, mtb-*.jpg (mountain bike)
-│   ├── osorno-*.jpg (volcán Osorno)
-│   ├── lago-*.jpg (lagos)
-│   ├── terreno-*.jpg (terreno del proyecto)
-│   ├── entorno-*.jpg (entorno natural)
-│   └── ... (48 imágenes en total)
-└── docs/               ← Documentos del proyecto
-    ├── brochure.pdf    ← Presentación Aguas del Hueñu
-    ├── Repoblamento.docx
-    ├── Salmoneras.docx
-    └── Servidumbre.docx
+├── index.html        ← Página de venta (todas las secciones)
+├── galeria.html      ← Galería con filtros y visor
+├── style.css         ← Estilos (paleta y tipografía en :root)
+├── script.js         ← Menú, animaciones, selector de lotes, FAQ, formulario → WhatsApp
+├── mapa3d.js         ← Mapa 3D (MapLibre GL + relieve + satélite)
+├── lotes.js          ← Polígonos de los 33 lotes + ESTADO DE CADA LOTE (editar aquí)
+├── proyecto.html, masterplan.html, entorno.html, ubicacion.html, faq.html, contacto.html
+│                     ← Redirecciones a la sección equivalente de index.html (links antiguos)
+├── img/              ← Imágenes (logo-white.png / logo-dark.png / favicon.png / ortofoto-predio.jpg …)
+└── docs/brochure.pdf ← Brochure descargable
 ```
 
-## Cómo Abrir
+## Marcar un lote como reservado o vendido
 
-1. Descomprime el archivo ZIP
-2. Abre `index.html` en tu navegador (doble clic)
-3. Navega por todas las secciones desde el menú
+Al final de `lotes.js`:
 
-## Notas
+```js
+window.AH_LOTE_INFO = {
+  3:  { estado: 'Reservado' },
+  12: { estado: 'Vendido' },
+};
+```
 
-- Todas las imágenes están incluidas y referenciadas en cada página
-- El brochure PDF está vinculado desde los botones "Descargar Brochure"
-- El sitio es responsive (se adapta a móvil, tablet y escritorio)
-- Fotografías por Francisco Bedeschi (francisco@bedeschi.info)
+El estado aparece en el popup del mapa y en las tarjetas de lotes. Los lotes vendidos
+dejan de aparecer en el selector del formulario de contacto.
 
-## Contacto Técnico
+## Fuentes de los datos
+
+- Polígonos de lotes y servidumbres: `KMZ SPS ROL 1453-47.kmz`
+- Superficies: Minuta de deslindes, Toposur (sept. 2025)
+- Subdivisión: Certificado SAG N° 2931/2025 · Roles: Certificado SII N° 1001257
+- Distancias y plan por etapas: Plan de negocio (dic. 2025)
+- Relieve: AWS Terrain Tiles (Mapzen) · Imagen satelital: Esri World Imagery
+- Fotografías del entorno: Francisco Bedeschi (francisco@bedeschi.info)
+
+## Contacto técnico
 
 El Jimmy

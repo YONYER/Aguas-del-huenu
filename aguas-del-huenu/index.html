@@ -1,411 +1,412 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aguas del Hueñu | Proyecto de Vida Outdoor en el Sur de Chile</title>
-    <meta name="description" content="120 hectáreas en el corazón de la Patagonia chilena. Proyecto inmobiliario sustentable para deportistas en Ensenada, Los Lagos.">
-    <link rel="icon" type="image/png" href="img/logo.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aguas del Hueñu · Parcelas desde 1 hectárea en Ensenada, Puerto Varas</title>
+  <meta name="description" content="31 parcelas de 1 a 3,4 hectáreas junto al Río Blanco, en el valle del Petrohué, a 6 km de Ensenada. Subdivisión certificada por el SAG y roles asignados. Preventa fundadores.">
+  <meta property="og:title" content="Aguas del Hueñu · Un proyecto de vida en el sur de Chile">
+  <meta property="og:description" content="Parcelas de 1 a 3,4 ha entre los volcanes Osorno y Calbuco. Masterplan 3D, ficha técnica y preventa fundadores.">
+  <meta property="og:image" content="img/hero-osorno.jpg">
+  <meta name="theme-color" content="#1d3027">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- WhatsApp -->
-<a href="https://wa.me/56992301758?text=Hola,%20estoy%20interesado%20en%20Aguas%20del%20Hueñu"
-   class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 32 32" fill="white">
-        <path d="M16 0C7.164 0 0 7.164 0 16c0 2.832.744 5.488 2.048 7.792L0 32l8.416-2.208A15.91 15.91 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.344c-2.496 0-4.864-.688-6.88-1.888l-.496-.288-5.12 1.344 1.376-5.024-.32-.512A13.248 13.248 0 012.656 16c0-7.36 5.984-13.344 13.344-13.344S29.344 8.64 29.344 16 23.36 29.344 16 29.344zm7.296-9.952c-.4-.2-2.368-1.168-2.736-1.296-.368-.144-.64-.2-.912.2-.272.4-1.056 1.296-1.296 1.568-.24.272-.48.304-.88.096-.4-.192-1.696-.624-3.232-1.984-1.2-1.056-2-2.368-2.24-2.768-.24-.4-.024-.616.176-.816.176-.176.4-.464.6-.688.2-.24.272-.4.4-.672.144-.272.072-.496-.032-.688-.096-.192-.912-2.192-1.248-3.008-.336-.784-.672-.672-.912-.688h-.784c-.272 0-.72.096-1.088.496-.368.4-1.408 1.376-1.408 3.36s1.44 3.904 1.648 4.176c.192.272 2.832 4.32 6.864 6.048.96.416 1.712.656 2.288.848.96.304 1.84.256 2.528.16.768-.112 2.368-.976 2.704-1.92.336-.944.336-1.76.24-1.92-.096-.176-.368-.272-.768-.464z"/>
-    </svg>
-</a>
-
-<button id="backToTop" class="back-to-top" aria-label="Volver arriba">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
-        <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
-    </svg>
-</button>
-
-<div class="nav-overlay" id="navOverlay"></div>
-
-<header>
-    <div class="container">
-        <a href="index.html" class="logo">
-            <img src="img/logoorigtransp.png" alt="Aguas del Hueñu"
-                 onerror="this.src='img/logo.png'">
-        </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
-                <line x1="3" y1="6"  x2="21" y2="6"/>
-                <line x1="3" y1="12" x2="21" y2="12"/>
-                <line x1="3" y1="18" x2="21" y2="18"/>
-            </svg>
-        </button>
-        <nav>
-            <ul id="mainNav">
-                <li><a href="proyecto.html">El Proyecto</a></li>
-                <li><a href="galeria.html">Galería</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
-    </div>
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a href="#inicio" class="header__logo" aria-label="Aguas del Hueñu — inicio"><img src="img/logo-white.png" alt="Aguas del Hueñu"></a>
+    <nav class="nav" id="nav">
+      <a href="#proyecto">El Proyecto</a>
+      <a href="#masterplan">Masterplan 3D</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="galeria.html">Galería</a>
+      <a href="#contacto" class="btn btn--copper">Agenda tu visita</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
 </header>
 
-<!-- ══════════════════════════════════════════════════════════════
-     HERO
-══════════════════════════════════════════════════════════════ -->
-<section class="hero">
-    <div class="hero-content">
-        <div class="hero-logo">
-            <img src="img/logoorigtransp.png" alt="Aguas del Hueñu"
-                 onerror="this.src='img/logo.png'; this.style.filter='brightness(0) invert(1)'">
-        </div>
-        <p>Emplazado en el valle donde surge el Río Petrohué, entre los volcanes Calbuco y Osorno, nace un proyecto único para deportistas y amantes de la naturaleza del sur de Chile.</p>
-        <div class="hero-buttons">
-            <a href="proyecto.html" class="btn btn-primary">Ver el Proyecto</a>
-            <a href="#" onclick="downloadBrochure(event)" class="btn btn-secondary">Descargar Brochure</a>
-        </div>
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="hero__bg"><img src="img/hero-osorno.jpg" alt="Volcán Osorno al atardecer sobre el bosque del valle del Petrohué"></div>
+  <div class="wrap hero__content">
+    <span class="eyebrow">Ensenada · Puerto Varas · Región de Los Lagos</span>
+    <h1>Un proyecto de vida <em>entre volcanes</em></h1>
+    <p class="hero__sub">31 parcelas desde 1 hectárea junto al Río Blanco, en el valle del Petrohué. Subdivisión certificada por el SAG y cada lote con su rol asignado.</p>
+    <div class="hero__cta">
+      <a href="#masterplan" class="btn btn--copper">
+        Explorar el masterplan 3D
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="docs/brochure.pdf" class="btn btn--ghost" download="Brochure-Aguas-del-Huenu.pdf">Descargar brochure</a>
     </div>
-    <div class="scroll-indicator">
-        <span>Descubre más</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
-            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-        </svg>
+    <div class="hero__stats">
+      <div class="hero__stat"><b>120</b><span>Hectáreas</span></div>
+      <div class="hero__stat"><b>31</b><span>Parcelas</span></div>
+      <div class="hero__stat"><b>1 – 3,4</b><span>Hectáreas por lote</span></div>
+      <div class="hero__stat"><b>6 km</b><span>de Ensenada</span></div>
     </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════
-     ¿POR QUÉ AGUAS DEL HUEÑU?
-══════════════════════════════════════════════════════════════ -->
-<section class="section bg-white">
-    <div class="container">
-        <div class="section-heading">
-            <h2>¿Por qué Aguas del Hueñu?</h2>
-            <p>Naturaleza, deporte y comunidad. Un proyecto de vida donde cada detalle fue pensado para quienes eligen vivir diferente.</p>
-        </div>
-        <div class="benefits-grid">
-
-            <div class="activity-card fade-up">
-                <div class="card-icon-svg">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/>
-                        <circle cx="12" cy="9" r="2.5"/>
-                    </svg>
-                </div>
-                <h3>Ubicación Única</h3>
-                <p>A 6 km de Ensenada y 45 km de Puerto Varas. Acceso inmediato a volcanes, ríos y el Parque Nacional Vicente Pérez Rosales.</p>
-            </div>
-
-            <div class="activity-card fade-up">
-                <div class="card-icon-svg">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22V12m0 0L8 8m4 4l4-4M2 20h20"/>
-                        <path d="M5 10a7 7 0 0014 0"/>
-                    </svg>
-                </div>
-                <h3>Agua Propia</h3>
-                <p>Vertientes naturales con derechos de agua inscritos. Energía de hidroeléctrica de paso río arriba. Independencia real.</p>
-            </div>
-
-            <div class="activity-card fade-up">
-                <div class="card-icon-svg">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 17l4-8 4 5 3-3 4 6"/><path d="M2 20h20"/>
-                    </svg>
-                </div>
-                <h3>Ecosistema Activo</h3>
-                <p>15 años de manejo forestal sustentable: reforestación nativa, control de exóticas, restauración de esteros y hábitats de trucha.</p>
-            </div>
-
-            <div class="activity-card fade-up">
-                <div class="card-icon-svg">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                    </svg>
-                </div>
-                <h3>Vida Outdoor Total</h3>
-                <p>Pesca con mosca, MTB, kayak, rafting, trekking, esquí alpino y randonée. Todo a minutos de tu puerta.</p>
-            </div>
-
-            <div class="activity-card fade-up">
-                <div class="card-icon-svg">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
-                        <circle cx="9" cy="7" r="4"/>
-                        <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
-                    </svg>
-                </div>
-                <h3>Comunidad de Pares</h3>
-                <p>Un proyecto participativo. Los primeros propietarios definen las normas de convivencia y los espacios comunes del proyecto.</p>
-            </div>
-
-        </div>
+<!-- ================= POR QUÉ ================= -->
+<section class="section" id="proyecto">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">El proyecto</span>
+      <h2 class="h2">¿Por qué <em>Aguas del Hueñu</em>?</h2>
+      <p class="lead">Un loteo pensado para pescadores, deportistas y familias que quieren vivir el sur de verdad: parcelas amplias, agua corriendo por el terreno y los volcanes Osorno y Calbuco como vecinos.</p>
     </div>
+
+    <div class="why-grid">
+      <article class="why-card why-card--feature reveal">
+        <div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg></div>
+        <h3>Papeles en regla</h3>
+        <p>Subdivisión certificada por el Servicio Agrícola y Ganadero y roles de avalúo asignados por el SII a cada uno de los lotes. Compras una parcela con rol propio.</p>
+        <span class="why-card__tag">SAG N° 2931 / 2025</span>
+      </article>
+      <article class="why-card reveal reveal-d1">
+        <div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 12h17M12 3.5v17"/></svg></div>
+        <h3>Parcelas de verdad</h3>
+        <p>Desde 1 hasta 3,4 hectáreas por lote (promedio 1,6 ha). Espacio para la casa, el quincho, el huerto y el bosque, sin vecinos encima.</p>
+      </article>
+      <article class="why-card reveal reveal-d2">
+        <div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 14c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg></div>
+        <h3>Río Blanco y esteros</h3>
+        <p>El predio deslinda con el Río Blanco, tributario del Hueñu Hueñu y del Petrohué, y lo cruzan esteros naturales. Cuenta con derechos de agua.</p>
+      </article>
+      <article class="why-card reveal">
+        <div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 19l6-8 4 5 3-4 7 7H2z"/><circle cx="17" cy="6" r="2"/></svg></div>
+        <h3>Terreno casi plano</h3>
+        <p>Pendiente suave en toda su superficie: fácil de construir, de recorrer y de llevar el agua por gravedad. Frente al Parque Hueñu Hueñu.</p>
+      </article>
+      <article class="why-card reveal reveal-d1">
+        <div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20L20 4M14 4h6v6"/><path d="M4 14c3 0 6 3 6 6"/></svg></div>
+        <h3>Outdoor en la puerta</h3>
+        <p>El Río Petrohué a 2 km para pesca con mosca, el Lago Llanquihue a 8 km y el Volcán Osorno para ski y randonée. Kayak, MTB y trekking todo el año.</p>
+      </article>
+      <article class="why-card reveal reveal-d2">
+        <div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 20c.5-3.5 3-5.5 5.5-5.5s5 2 5.5 5.5M10.5 20c.5-3.5 3-5.5 5.5-5.5s5 2 5.5 5.5"/></svg></div>
+        <h3>Comunidad de pares</h3>
+        <p>Un proyecto familiar y participativo. Los primeros propietarios ayudan a definir el reglamento de convivencia y las áreas comunes.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════
-     TIMELINE — sticky layout
-══════════════════════════════════════════════════════════════ -->
-<section class="section" style="background: var(--cream);">
-    <div class="container">
-        <div class="sticky-pair">
-            <!-- STICKY LEFT -->
-            <div class="sticky-label">
-                <h2>Un Sueño<br>de 20 Años</h2>
-                <div class="accent-rule"></div>
-                <p>Desde la adquisición del terreno hasta hoy, cada paso ha sido pensado con visión y paciencia. Esta no es una idea nueva — es un proyecto maduro.</p>
-            </div>
-
-            <!-- SCROLLABLE RIGHT: timeline -->
-            <div class="timeline">
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>2005</h3>
-                        <h4>Adquisición del Terreno</h4>
-                        <p>Compra de 120 hectáreas en el valle del Río Petrohué — Lote 2, Hijuela 3. El sueño toma forma.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>2007</h3>
-                        <h4>Reconocimiento y Trazado</h4>
-                        <p>Primeros recorridos detallados: identificación de vertientes, quebradas, senderos naturales y vistas privilegiadas.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>2010</h3>
-                        <h4>Manejo Forestal Sustentable</h4>
-                        <p>Inicio de la extracción selectiva de eucaliptos y pinos. Reforestación con especies nativas del bosque valdiviano.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>2013</h3>
-                        <h4>Infraestructura Hídrica</h4>
-                        <p>Captación de vertientes propias e inscripción de derechos de agua. Instalación de red básica de distribución.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>2016</h3>
-                        <h4>Estudio de Flora y Fauna</h4>
-                        <p>Identificación de hábitats para truchas, cisnes y aves rapaces. El terreno alberga biodiversidad notable.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>2019</h3>
-                        <h4>Red de Caminos y Lotes</h4>
-                        <p>Diseño de la red de caminos internos y delimitación preliminar de los 30 lotes respetando quebradas y áreas protegidas.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>2022</h3>
-                        <h4>Evaluación Ambiental</h4>
-                        <p>Consulta con arquitectos de paisaje y especialistas ambientales. Validación del diseño sustentable del proyecto.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>2024</h3>
-                        <h4>Masterplan Definitivo</h4>
-                        <p>30 lotes sustentables, red de senderos, zonas comunes y accesos vehiculares. El diseño final respeta cada quebrada y árbol nativo.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item active fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>2025</h3>
-                        <h4>Apertura — Etapa Inicial</h4>
-                        <p>Se abre la convocatoria para los primeros 10 propietarios fundadores. Una oportunidad única y limitada.</p>
-                    </div>
-                </div>
-
-            </div><!-- /timeline -->
-        </div><!-- /sticky-pair -->
-    </div>
+<!-- ================= QUOTE ================= -->
+<section class="quote">
+  <div class="quote__bg"><img src="img/proyecto-vision.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <blockquote class="reveal">“Un sueño nacido hace 20 años, concebido para desarrollar un proyecto participativo y familiar de propiedades orientadas al pescador recreativo y al deportista outdoor, en uno de los rincones más extraordinarios del sur de Chile.”</blockquote>
+    <cite class="reveal">Nuestra visión</cite>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════
-     STATS
-══════════════════════════════════════════════════════════════ -->
-<section class="section stats-section">
-    <div class="container">
-        <div class="stats-grid">
-            <div class="stat-card fade-up">
-                <div class="stat-number">120</div>
-                <div class="stat-label">Hectáreas</div>
-            </div>
-            <div class="stat-card fade-up">
-                <div class="stat-number">30</div>
-                <div class="stat-label">Lotes Privados</div>
-            </div>
-            <div class="stat-card fade-up">
-                <div class="stat-number">5.000</div>
-                <div class="stat-label">m² mínimo por Lote</div>
-            </div>
-            <div class="stat-card fade-up">
-                <div class="stat-number">6</div>
-                <div class="stat-label">km a Ensenada</div>
-            </div>
-        </div>
+<!-- ================= MASTERPLAN 3D ================= -->
+<section class="section section--dark" id="masterplan">
+  <div class="wrap">
+    <div class="mp-head">
+      <div class="reveal">
+        <span class="eyebrow">Masterplan interactivo</span>
+        <h2 class="h2">Recorre el terreno <em>en 3D</em></h2>
+      </div>
+      <p class="lead reveal reveal-d1">Relieve real e imagen satelital con los deslindes oficiales del plano de subdivisión. Gira, inclina y haz clic en cualquier lote para ver su superficie.</p>
     </div>
+
+    <div class="map-shell reveal">
+      <div class="map-toolbar" role="toolbar" aria-label="Vistas del mapa">
+        <button data-map="3d">Vista 3D</button>
+        <button data-map="top">Plano</button>
+        <button data-map="region">Región</button>
+        <button data-map="orbit">Girar ⟳</button>
+      </div>
+      <div id="mapa3d"></div>
+      <div class="map-legend">
+        <div><i class="lg-lot"></i>Parcelas (1 – 31)</div>
+        <div><i class="lg-macro"></i>Macrolotes (etapa futura)</div>
+        <div><i class="lg-road"></i>Servidumbres de tránsito</div>
+        <div><i class="lg-limit"></i>Límite del predio</div>
+      </div>
+      <div class="map-hint">Clic derecho + arrastrar para inclinar y girar</div>
+    </div>
+
+    <div class="lots">
+      <div class="lots__bar">
+        <h3>Elige tu parcela</h3>
+        <div class="chips" id="lotFilters">
+          <button class="chip is-active" data-f="all">Todas</button>
+          <button class="chip" data-f="s">1 – 1,5 ha</button>
+          <button class="chip" data-f="m">1,5 – 2,5 ha</button>
+          <button class="chip" data-f="l">Más de 2,5 ha</button>
+        </div>
+      </div>
+      <div class="lot-grid" id="lotGrid"></div>
+      <p class="lots__note">Superficies según minuta de deslindes del plano de subdivisión (Toposur, septiembre 2025), incluyendo la franja de servidumbre de tránsito de cada lote. Los macrolotes 32 y 33 se reservan para una etapa futura.</p>
+    </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════
-     GALERÍA PREVIEW — sticky layout
-══════════════════════════════════════════════════════════════ -->
-<section class="section bg-white">
-    <div class="container">
-        <div class="sticky-pair">
-            <!-- STICKY LEFT -->
-            <div class="sticky-label">
-                <h2>Descubre<br>el Entorno</h2>
-                <div class="accent-rule"></div>
-                <p>Imágenes reales del terreno y sus alrededores. La Patagonia chilena en su estado más puro.</p>
-                <a href="galeria.html" class="btn btn-primary">Ver Galería Completa</a>
-            </div>
-
-            <!-- SCROLLABLE RIGHT: stacked images -->
-            <div class="gallery-stack">
-                <div class="gallery-item" onclick="openLightbox(9)">
-                    <img src="img/pesca.jpg" alt="Pesca con mosca en Río Petrohué" loading="lazy">
-                    <div class="gallery-overlay"><span>Pesca con Mosca</span></div>
-                </div>
-                <div class="gallery-item" onclick="openLightbox(12)">
-                    <img src="img/mtb-trail.jpg" alt="Mountain Bike en sendero nativo" loading="lazy">
-                    <div class="gallery-overlay"><span>Mountain Bike</span></div>
-                </div>
-                <div class="gallery-item" onclick="openLightbox(2)">
-                    <img src="img/osorno-panorama.jpg" alt="Volcán Osorno panorámico" loading="lazy">
-                    <div class="gallery-overlay"><span>Volcán Osorno</span></div>
-                </div>
-                <div class="gallery-item" onclick="openLightbox(18)">
-                    <img src="img/terreno-aereo.jpg" alt="Vista aérea del terreno" loading="lazy">
-                    <div class="gallery-overlay"><span>El Terreno</span></div>
-                </div>
-            </div>
-        </div>
+<!-- ================= FICHA TÉCNICA ================= -->
+<section class="section" id="ficha">
+  <div class="wrap ficha">
+    <figure class="ficha__img reveal" style="margin:0">
+      <img src="img/ortofoto-predio.jpg" alt="Ortofoto con dron del predio Aguas del Hueñu con curvas de nivel y esteros" loading="lazy">
+      <figcaption>Ortofoto con dron y curvas de nivel del predio</figcaption>
+    </figure>
+    <div class="reveal reveal-d1">
+      <span class="eyebrow">Ficha técnica</span>
+      <h2 class="h2">Todo en orden, <em>todo a la vista</em></h2>
+      <ul class="spec">
+        <li><span>Predio</span><b>Lote N° 2, Fundo Ensenada · Comuna de Puerto Varas</b></li>
+        <li><span>Superficie total</span><b>120 hectáreas</b></li>
+        <li><span>Subdivisión</span><b>Certificado SAG N° 2931 (03/09/2025) · 33 lotes</b></li>
+        <li><span>Roles de avalúo</span><b>Asignados por el SII a todos los lotes (sept. 2025)</b></li>
+        <li><span>Parcelas</span><b>31 lotes de 1,00 a 3,36 ha</b></li>
+        <li><span>Macrolotes</span><b>2 lotes (10,9 y 58,3 ha) para etapa futura</b></li>
+        <li><span>Accesos internos</span><b>Servidumbres de tránsito de 5 a 12 m de ancho</b></li>
+        <li><span>Deslindes naturales</span><b>Río Blanco al sur y sureste</b></li>
+      </ul>
+      <div class="badges">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Inscrito en el CBR de Puerto Varas</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Derechos de agua</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Carpeta legal disponible</span>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- Lightbox -->
-<div id="lightbox" class="lightbox">
-    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-    <img id="lightbox-img" src="" alt="">
-    <button class="lightbox-prev" onclick="changeLightboxImage(-1)">&#10094;</button>
-    <button class="lightbox-next" onclick="changeLightboxImage(1)">&#10095;</button>
-</div>
-
-<!-- ══════════════════════════════════════════════════════════════
-     CTA — ÚNETE
-══════════════════════════════════════════════════════════════ -->
-<section class="section cta-section" style="background-image: linear-gradient(var(--overlay-lg), var(--overlay-lg)), url('img/rio-petrohue.jpg');">
-    <div class="container text-center">
-        <h2 style="color: var(--white); font-size: 3.5rem; margin-bottom: 20px; line-height: 1.1;">Únete</h2>
-        <p style="color: rgba(255,255,255,0.88); max-width: 600px; margin: 0 auto; font-size: 1.1rem; line-height: 1.85;">
-            Buscamos 10 deportistas visionarios interesados en participar e involucrarse en la etapa inicial.
-        </p>
-        <div class="cta-buttons">
-            <a href="contacto.html" class="btn btn-primary">Escríbenos</a>
-        </div>
+<!-- ================= UBICACIÓN ================= -->
+<section class="section section--sand" id="ubicacion">
+  <div class="wrap loc">
+    <div class="reveal">
+      <span class="eyebrow">Ubicación</span>
+      <h2 class="h2">En el corazón del <em>valle del Petrohué</em></h2>
+      <p class="lead">A 6 km del pueblo de Ensenada, junto al Puente Hueñu Hueñu, entre el Lago Llanquihue y el Parque Nacional Vicente Pérez Rosales.</p>
+      <ul class="dist">
+        <li><b>2<small>km</small></b><span>Río Petrohué<em>Pesca con mosca de clase mundial</em></span></li>
+        <li><b>6<small>km</small></b><span>Ensenada<em>Almacenes, restaurantes y servicios</em></span></li>
+        <li><b>8<small>km</small></b><span>Lago Llanquihue<em>Playa de Ensenada</em></span></li>
+        <li><b>13<small>km</small></b><span>Saltos del Petrohué<em>Parque Nacional Vicente Pérez Rosales</em></span></li>
+        <li><b>19<small>km</small></b><span>Lago Todos los Santos<em>Petrohué y navegación a Peulla</em></span></li>
+        <li><b>48<small>km</small></b><span>Puerto Varas<em>Ciudad con todos los servicios</em></span></li>
+        <li><b>69<small>km</small></b><span>Aeropuerto El Tepual (PMC)<em>Aprox. 1 h 20 min</em></span></li>
+      </ul>
     </div>
+    <div class="loc__card reveal reveal-d1">
+      <img src="img/paisaje-01.jpg" alt="Volcán Osorno desde el Parque Nacional Vicente Pérez Rosales" loading="lazy">
+      <div class="loc__card-body">
+        <h3>Ven a conocerlo</h3>
+        <p>Organizamos visitas guiadas al terreno: recorremos los lotes, los esteros y la ribera del Río Blanco. Escríbenos y coordinamos el punto de encuentro.</p>
+        <div class="loc__actions">
+          <a href="#contacto" class="btn btn--copper">Agendar visita</a>
+          <button class="btn btn--line" type="button" onclick="document.querySelector('[data-map=region]').click();document.getElementById('masterplan').scrollIntoView({behavior:'smooth'})">Ver en el mapa 3D</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════
-     NEWSLETTER
-══════════════════════════════════════════════════════════════ -->
-<section class="section" style="background: var(--cream);">
-    <div class="container">
-        <div class="newsletter-box">
-            <div class="content-grid" style="margin-top: 0;">
-                <div>
-                    <h3 style="margin-bottom: 12px;">Mantente al Tanto</h3>
-                    <p>Recibe novedades sobre disponibilidad de lotes, avances del proyecto y eventos en el sur.</p>
-                </div>
-                <div>
-                    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
-                        <input type="email" placeholder="Tu correo electrónico" required>
-                        <button type="submit" class="btn">Suscribirse</button>
-                    </form>
-                </div>
-            </div>
-        </div>
+<!-- ================= ENTORNO (vertical) ================= -->
+<section class="section" id="entorno">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">Estilo de vida</span>
+      <h2 class="h2">Descubre <em>el entorno</em></h2>
+      <p class="lead">Ríos, lagos, bosque valdiviano y volcanes. Todo lo que te gusta hacer en el sur, a minutos de tu parcela.</p>
     </div>
+    <div class="env-grid">
+      <article class="env-card reveal"><img src="img/pesca.jpg" alt="Pesca con mosca desde bote" loading="lazy"><div class="env-card__txt"><span class="env-card__km">Río Petrohué · 2 km</span><h3>Pesca con mosca</h3><p>Truchas y salmones en uno de los ríos más famosos de Chile.</p></div></article>
+      <article class="env-card reveal reveal-d1"><img src="img/blest-lago.jpg" alt="Día de picnic a orillas del lago" loading="lazy"><div class="env-card__txt"><span class="env-card__km">Lago Llanquihue · 8 km</span><h3>Playa y lago</h3><p>Kayak, velero y tardes de verano en la playa de Ensenada.</p></div></article>
+      <article class="env-card reveal reveal-d2"><img src="img/osorno-panorama.jpg" alt="Ascenso en nieve en el Volcán Osorno" loading="lazy"><div class="env-card__txt"><span class="env-card__km">Volcán Osorno</span><h3>Ski y montaña</h3><p>Ski alpino, randonée y ascensos con vista a los lagos.</p></div></article>
+      <article class="env-card reveal"><img src="img/mtb-sendero.jpg" alt="Grupo en bicicleta por camino rural" loading="lazy"><div class="env-card__txt"><span class="env-card__km">Valle del Petrohué</span><h3>MTB y trekking</h3><p>Caminos de ripio y senderos entre bosque nativo.</p></div></article>
+      <article class="env-card reveal reveal-d1"><img src="img/lodge-cantarias.jpg" alt="Lago con el Volcán Osorno de fondo" loading="lazy"><div class="env-card__txt"><span class="env-card__km">Todos los Santos · 19 km</span><h3>Navegación</h3><p>El lago de aguas esmeralda y la travesía hacia Peulla.</p></div></article>
+      <article class="env-card reveal reveal-d2"><img src="img/lago-greda.jpg" alt="Estero entre bosque nativo" loading="lazy"><div class="env-card__txt"><span class="env-card__km">Parque Vicente Pérez Rosales</span><h3>Bosque valdiviano</h3><p>Saltos, esteros y el parque nacional más antiguo de Chile.</p></div></article>
+    </div>
+    <div class="env-more reveal"><a href="galeria.html" class="btn btn--line">Ver galería completa</a></div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════
-     FOOTER
-══════════════════════════════════════════════════════════════ -->
-<footer>
-    <div class="container footer-content">
-        <div class="footer-section">
-            <h4>Aguas del Hueñu</h4>
-            <p>Un proyecto de vida outdoor en el corazón de la Patagonia chilena.</p>
-            <div class="footer-location">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Puente Hueñu Hueñu, Ensenada, Los Lagos</span>
-            </div>
-        </div>
-        <div class="footer-section">
-            <h4>Páginas</h4>
-            <ul>
-                <li><a href="proyecto.html">El Proyecto</a></li>
-                <li><a href="proyecto.html#masterplan">Masterplan</a></li>
-                <li><a href="galeria.html">Galería</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <h4>Contacto</h4>
-            <div class="footer-contact-row">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                </svg>
-                <a href="mailto:rodandgun@gmail.com">rodandgun@gmail.com</a>
-            </div>
-            <div class="footer-contact-row">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.6 11.27 19.79 19.79 0 01.5 2.72 2 2 0 012.5.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8a16 16 0 006.09 6.09l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                </svg>
-                <a href="https://wa.me/56992301758">+56 9 9230 1758</a>
-            </div>
-            <div class="social-links">
-                <a href="#" aria-label="Instagram" rel="noopener">
-                    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                </a>
-                <a href="#" aria-label="Facebook" rel="noopener">
-                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-                </a>
-            </div>
-        </div>
+<!-- ================= ETAPAS ================= -->
+<section class="section section--dark" id="etapas">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">Plan de desarrollo</span>
+      <h2 class="h2">Un proyecto que crece <em>por etapas</em></h2>
+      <p class="lead">Sin deuda y paso a paso: la venta de cada etapa financia las obras de la siguiente. Así se construye el lugar, y así se valoriza tu parcela.</p>
     </div>
-    <div class="footer-bottom">
-        <p>&copy; 2025 Aguas del Hueñu. Todos los derechos reservados. | Fotografías por Francisco Bedeschi</p>
+    <div class="stages">
+      <article class="stage stage--now reveal">
+        <div class="stage__n">01</div>
+        <span class="stage__label">Preventa fundadores</span>
+        <h3>Base del proyecto</h3>
+        <ul>
+          <li>Caminos interiores estabilizados</li>
+          <li>Acceso directo desde la ruta V-69</li>
+          <li>Agua desde bocatoma en el Río Blanco</li>
+          <li>Empalme eléctrico</li>
+          <li>Demarcación y cercos de los lotes vendidos</li>
+          <li>Casa de cuidador y conectividad</li>
+          <li>Reforestación ribereña con nativo</li>
+        </ul>
+      </article>
+      <article class="stage reveal reveal-d1">
+        <div class="stage__n">02</div>
+        <span class="stage__label stage__label--soft">Proyectado</span>
+        <h3>Vida en comunidad</h3>
+        <ul>
+          <li>Portón de acceso por la ruta V-69</li>
+          <li>Club house y quincho de propietarios</li>
+          <li>Lagunas y restauración de esteros</li>
+          <li>Senderos de bicicleta y caminata</li>
+          <li>Puentes sobre los esteros</li>
+          <li>Conexión con el Parque Hueñu Hueñu</li>
+        </ul>
+      </article>
+      <article class="stage reveal reveal-d2">
+        <div class="stage__n">03</div>
+        <span class="stage__label stage__label--soft">Proyectado</span>
+        <h3>Proyecto completo</h3>
+        <ul>
+          <li>Áreas verdes y espacios comunes terminados</li>
+          <li>Lagunas y esteros con truchas</li>
+          <li>Acceso con portón eléctrico</li>
+          <li>Segunda etapa de reforestación</li>
+          <li>Desarrollo de los macrolotes</li>
+        </ul>
+      </article>
     </div>
+    <p class="stages__note reveal">Plan referencial. Las obras están sujetas a factibilidad técnica, permisos y avance de ventas.</p>
+  </div>
+</section>
+
+<!-- ================= FUNDADORES ================= -->
+<section class="founders">
+  <div class="founders__bg"><img src="img/entorno-01.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="founders__in reveal">
+      <span class="eyebrow">Preventa · cupos limitados</span>
+      <h2 class="h2">Sé parte de los <em>fundadores</em></h2>
+      <p>Buscamos a los primeros propietarios: deportistas y familias con visión y paciencia que quieran construir este lugar con nosotros.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Precio de lanzamiento, antes de las obras de cada etapa</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Primera elección de lote</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Voz en el reglamento de convivencia y en las áreas comunes</li>
+      </ul>
+      <a href="#contacto" class="btn btn--copper">Quiero ser fundador</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESO + FAQ ================= -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">Cómo comprar</span>
+      <h2 class="h2">Simple, claro <em>y acompañado</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step__n">1</div><h3>Conversemos</h3><p>Escríbenos por WhatsApp o correo y te enviamos el brochure y la disponibilidad.</p></div>
+      <div class="step reveal reveal-d1"><div class="step__n">2</div><h3>Visita el terreno</h3><p>Recorremos juntos los lotes, los esteros y la ribera del Río Blanco.</p></div>
+      <div class="step reveal reveal-d2"><div class="step__n">3</div><h3>Reserva tu lote</h3><p>Eliges tu parcela y la reservas. Te entregamos la carpeta legal completa.</p></div>
+      <div class="step reveal reveal-d3"><div class="step__n">4</div><h3>Escritura</h3><p>Promesa y escritura ante notario e inscripción en el Conservador.</p></div>
+    </div>
+
+    <div class="faq">
+      <h3 class="faq__title reveal">Preguntas frecuentes</h3>
+      <div class="qa reveal"><button type="button">¿Qué estoy comprando exactamente?<i></i></button><div class="qa__a"><div><p>Una parcela de entre 1 y 3,4 hectáreas, resultante de la subdivisión del predio rústico Lote N° 2 del Fundo Ensenada, certificada por el SAG (Certificado N° 2931/2025) conforme al DL 3.516. Cada lote tiene su propio rol de avalúo asignado por el SII.</p></div></div></div>
+      <div class="qa reveal"><button type="button">¿El terreno tiene luz y agua?<i></i></button><div class="qa__a"><div><p>Hoy el terreno está en estado natural. El empalme eléctrico, el sistema de agua desde una bocatoma en el Río Blanco y los caminos estabilizados son parte de la Etapa 1 del plan de obras, que se financia con la preventa. El predio cuenta con derechos de agua.</p></div></div></div>
+      <div class="qa reveal"><button type="button">¿Cómo se llega al terreno?<i></i></button><div class="qa__a"><div><p>El predio está a 6 km de Ensenada por la ruta V-69, junto al Puente Hueñu Hueñu. Cada lote tiene acceso por servidumbres de tránsito internas, y el acceso directo desde la ruta es parte de la Etapa 1. Para las visitas coordinamos contigo el punto de encuentro.</p></div></div></div>
+      <div class="qa reveal"><button type="button">¿Puedo construir mi casa? ¿Con qué arquitecto?<i></i></button><div class="qa__a"><div><p>Sí, con el arquitecto que prefieras. Para cuidar el entorno, el proyecto tendrá un reglamento interno simple (construcción, cercos y manejo de riberas), que los propietarios fundadores ayudan a definir.</p></div></div></div>
+      <div class="qa reveal"><button type="button">¿Cuál es el precio y hay facilidades de pago?<i></i></button><div class="qa__a"><div><p>Los precios dependen del tamaño y la ubicación de cada lote, y los fundadores acceden a precio de lanzamiento. Escríbenos y te enviamos la lista actualizada junto con las condiciones de reserva y pago.</p></div></div></div>
+      <div class="qa reveal"><button type="button">¿Puedo visitar el terreno antes de decidir?<i></i></button><div class="qa__a"><div><p>Por supuesto, y te lo recomendamos. Hay que caminar el lugar, escuchar el río y ver el Osorno desde tu lote para entender lo que es Aguas del Hueñu.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="section section--dark" id="contacto">
+  <div class="wrap contact">
+    <div class="reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2 class="h2">Conversemos sobre <em>tu parcela</em></h2>
+      <p class="lead">Te enviamos el brochure, la disponibilidad actualizada y coordinamos una visita al terreno.</p>
+      <ul class="contact__list">
+        <li><a href="https://wa.me/56992301758?text=Hola%2C%20me%20interesa%20Aguas%20del%20Hue%C3%B1u" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+          <span><small>WhatsApp</small><b>+56 9 9230 1758</b></span></a></li>
+        <li><a href="mailto:rodandgun@gmail.com?subject=Consulta%20Aguas%20del%20Hue%C3%B1u">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+          <span><small>Correo</small><b>rodandgun@gmail.com</b></span></a></li>
+        <li><a href="docs/brochure.pdf" download="Brochure-Aguas-del-Huenu.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+          <span><small>Brochure</small><b>Descargar presentación (PDF)</b></span></a></li>
+      </ul>
+    </div>
+    <form class="form reveal reveal-d1" id="contactForm" novalidate>
+      <h3>Solicita información</h3>
+      <p>Completa tus datos y se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+      <div class="form__row">
+        <div class="field"><label for="f-name">Nombre</label><input id="f-name" name="nombre" required autocomplete="name"></div>
+        <div class="field"><label for="f-phone">Teléfono</label><input id="f-phone" name="telefono" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="f-mail">Correo</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="f-lot">Lote de interés</label><select id="f-lot" name="lote"><option value="">Aún no lo sé / quiero asesoría</option></select></div>
+      <div class="field"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" placeholder="Cuéntanos qué buscas, cuándo te gustaría visitar el terreno…"></textarea></div>
+      <button class="btn btn--copper" type="submit">Enviar por WhatsApp</button>
+      <p class="form__fine">¿Prefieres correo? <a href="#" id="mailAlt" style="color:var(--copper-2);font-weight:600">Envíalo por email</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <img src="img/logo-white.png" alt="Aguas del Hueñu" class="footer__logo" loading="lazy">
+        <p>Parcelas en el valle del Río Petrohué, junto al Puente Hueñu Hueñu.<br>Ensenada, Puerto Varas, Región de Los Lagos.</p>
+      </div>
+      <div>
+        <h4>Explora</h4>
+        <ul>
+          <li><a href="#proyecto">El Proyecto</a></li>
+          <li><a href="#masterplan">Masterplan 3D</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/56992301758" target="_blank" rel="noopener">+56 9 9230 1758</a></li>
+          <li><a href="mailto:rodandgun@gmail.com">rodandgun@gmail.com</a></li>
+          <li><a href="docs/brochure.pdf" download>Brochure PDF</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p>© <span id="year">2026</span> Aguas del Hueñu SpA. Parcelas resultantes de la subdivisión de predio rústico (DL 3.516), Certificado SAG N° 2931/2025. Imágenes del entorno referenciales. Fotografías: Francisco Bedeschi. Imagen satelital © Esri; relieve © Mapzen/AWS.</p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/56992301758?text=Hola%2C%20me%20interesa%20Aguas%20del%20Hue%C3%B1u" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+</a>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="lotes.js"></script>
+<script src="mapa3d.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
